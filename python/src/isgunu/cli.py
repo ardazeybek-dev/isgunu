@@ -81,6 +81,9 @@ def main(argv: list[str] | None = None) -> int:
             allow_estimated=args.estimated,
         )
         result = _run(cal, args)
+    except OverflowError:
+        print("isgunu: the date is out of range", file=sys.stderr)
+        return 1
     except ValueError as e:
         print(f"isgunu: {e}", file=sys.stderr)
         return 1
