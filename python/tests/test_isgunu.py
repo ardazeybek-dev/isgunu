@@ -193,3 +193,11 @@ def test_cli_json_and_errors(capsys):
     assert json.loads(capsys.readouterr().out)[0] == "2026-01-02"
     assert main(["2040"]) == 1
     assert "allow_estimated" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "args", [["deadline", "2026-03-13", "99999999999"], ["add", "0001-01-01", "-5"]]
+)
+def test_cli_dates_out_of_range(capsys, args):
+    assert main(args) == 1
+    assert "out of range" in capsys.readouterr().err
