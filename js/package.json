@@ -1,6 +1,6 @@
 {
   "name": "@ardazeybek-dev/isgunu",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Turkish public holidays with arife half days, Diyanet bayram dates and business-day arithmetic: add working days, count them, legal deadlines, bridge days. No dependencies.",
   "keywords": [
     "turkey",
